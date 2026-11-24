@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Packages allowed to run install scripts. esbuild's only checks that its binary works
+# (used by drizzle-kit and Vitest).
+allowBuilds:
+  esbuild: true
