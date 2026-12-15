@@ -31,8 +31,9 @@ Set up the project so that every later milestone is just adding features.
 - Dashboard shell with protected routes and sign-out
 - Profile screen: display name, bio, tip link, links, auto-close hours
 - Audience bio page, and the "No show right now" state
+- Privacy policy page (`/privacy`), linked from the bio page (see [the spec](jukebox_product_spec.md#privacy-policy))
 
-**Done when:** the performer can sign in and edit their bio, and the audience URL shows the bio with "No show right now".
+**Done when:** the performer can sign in and edit their bio, the audience URL shows the bio with "No show right now", and the privacy page is linked from the bio.
 
 ### M2: Song Library
 
@@ -59,7 +60,7 @@ Set up the project so that every later milestone is just adding features.
 - Render web service connected to the repo, deploying only after CI checks pass
 - Neon production database, with migrations run on deploy
 - `jukebox.<domain>` CNAME in Squarespace; Render issues the HTTPS certificate
-- Production return address added to the Google sign-in credentials
+- Production return address added to the Google sign-in credentials, along with the privacy policy address (`https://jukebox.<domain>/privacy`)
 - Seed the production performer row, and sign in on the real domain
 
 **Then build:**
@@ -105,7 +106,8 @@ Set up the project so that every later milestone is just adding features.
 |---|---|
 | `/` | **Request** (when requests are open or paused): song search/browse list. Tapping a song opens the request form as a sheet; a confirmation sheet follows. When there's no live jukebox show, this route shows the "No show right now" / "No requests tonight" message plus the bio instead. |
 | `/queue` | **Queue**: Now Playing, upcoming songs (with My Requests highlighted), expandable Already Played |
-| `/about` | **Bio**: bio text, links, tip link |
+| `/about` | **Bio**: bio text, links, tip link, and a link to the privacy page |
+| `/privacy` | **Privacy policy**: what the app stores and why (see [the spec](jukebox_product_spec.md#privacy-policy)) |
 
 A small header (show name/venue, requests open or paused) and a bottom tab bar (Request, Queue, About) appear when a live jukebox show is running.
 
