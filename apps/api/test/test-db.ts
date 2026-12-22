@@ -24,7 +24,7 @@ export async function connectTestDb(url: string) {
   return connection;
 }
 
-/** Empties every app table. */
+/** Empties every table. */
 export async function resetTables(db: Db) {
-  await db.execute(sql`truncate table performers cascade`);
+  await db.execute(sql`truncate table performers, "user", session, account, verification cascade`);
 }
