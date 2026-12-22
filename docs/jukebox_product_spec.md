@@ -170,6 +170,22 @@ This one may be optional. It could contain anything the performer wants to inclu
 
 For the MVP, this can be a simple block of text plus a list of links.
 
+#### Privacy Policy
+
+A short, plain-language privacy page, linked from the bio page. It's needed for two reasons:
+
+- **Google sign-in:** Google's [API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy) requires apps that use Google sign-in to publish a privacy policy, and to list its address in the Google sign-in settings once the app is public.
+- **The audience:** song requests collect a name, notes, and an anonymous device ID, so audience members should be able to see what's kept and why.
+
+It should cover:
+
+- **Performer:** the email address from Google sign-in, used only to sign in. Nothing else from the Google account is requested or stored.
+- **Audience:** the optional name and notes on a request (shown only to the performer, never to other audience members), and the anonymous device ID (used to limit requests and to show "My Requests"; it doesn't identify the person). Request details are kept as part of the show's history.
+- Nothing is sold or shared, and there's no advertising or tracking.
+- How to get in touch with questions or to ask for data to be removed.
+
+The text is part of the app, not edited from the dashboard, because it describes how the app works. It only needs updating if the app starts collecting something new.
+
 ## The Performer Dashboard
 
 The Performer Dashboard has several features, including:
@@ -339,7 +355,7 @@ The Performer should be able to start building a new Setlist off of the historic
 
 - Song Library: single entry/edit, CSV import (create only), CSV export, search/filter
 - Setlist Builder: Manual and Live Jukebox modes, ordering for Manual, copy setlist, Draft/Active/Completed lifecycle, edit while Active, Draft-only delete, auto-close of forgotten Active setlists
-- Audience: single search with fuzzy matching, browsable full list, request form, request confirmation (position, wait estimate, tip link), My Requests, Audience Queue, Performer Bio, all "What the Audience Sees" states
+- Audience: single search with fuzzy matching, browsable full list, request form, request confirmation (position, wait estimate, tip link), My Requests, Audience Queue, Performer Bio, Privacy Policy, all "What the Audience Sees" states
 - Performer Queue: auto-advancing Now Playing, performer-added songs, skip, pause/resume requests, clear queue, undo last action, chart file link
 - Setlist History: list by date, view played/skipped order
 - Live updates meeting the freshness targets
