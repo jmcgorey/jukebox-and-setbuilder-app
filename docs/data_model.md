@@ -401,3 +401,4 @@ The exact numbers will be tuned once the app is used at real shows.
 | Setlist History order | By `show_date`, falling back to `completed_at` |
 | Performer adding songs not in the setlist | Allowed in both modes; undoing the add removes the song from the setlist again |
 | CSV duration | Separate minutes and seconds columns, converted on import/export (see [csv_format.md](csv_format.md)) |
+| Session IP address and browser | Not stored: cleared before each session is saved. **Revisit later:** they could help confirm a sign-in is genuine, or show the performer their recent sign-ins |
