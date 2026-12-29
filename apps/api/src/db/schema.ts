@@ -8,27 +8,44 @@ import { user } from './auth-schema.ts';
 export * from './auth-schema.ts';
 
 const timestamps = {
+  /** When the row was created. */
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  /** When the row was last changed. */
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 };
 
+/** One row per performer: who can sign in as them, and their public profile. */
 export const performers = pgTable(
   'performers',
   {
+    /** Random ID. */
     id: uuid('id').primaryKey().defaultRandom(),
+    /**
+     * The performer's part of the audience address: `/p/<slug>`. Lowercase letters, digits and
+     * single hyphens. Shouldn't change once it's been shared or printed on a QR code.
+     */
     slug: text('slug').notNull().unique(),
+    /** Name shown to the audience and in the dashboard. */
     displayName: text('display_name').notNull(),
-    // The verified email allowed to make this performer's first sign-in, stored lowercase.
-    // Not tied to any one sign-in method (Google today; others could be added).
+    /**
+     * The verified email allowed to make this performer's first sign-in, stored lowercase.
+     * Not tied to any one sign-in method (Google today; others could be added).
+     */
     ownerEmail: text('owner_email').notNull().unique(),
-    // The better-auth user this performer belongs to: the identity after the first sign-in.
-    // Filled in on first sign-in.
+    /**
+     * The better-auth user this performer belongs to: the identity after the first sign-in.
+     * Empty until then. Set back to empty if that user is deleted (e.g. by the recovery script).
+     */
     userId: text('user_id')
       .unique()
       .references(() => user.id, { onDelete: 'set null' }),
+    /** About text for the audience's bio page. Line breaks are kept. */
     bio: text('bio').notNull().default(''),
+    /** Tip/donation link, shown on the bio page and the request confirmation. Empty for none. */
     tipUrl: text('tip_url'),
+    /** Other links shown on the bio page, in display order. */
     links: jsonb('links').$type<PerformerLink[]>().notNull().default([]),
+    /** How long a show stays live before requests close automatically (from activation). */
     autoCloseHours: integer('auto_close_hours').notNull().default(DEFAULT_AUTO_CLOSE_HOURS),
     ...timestamps,
   },
