@@ -36,9 +36,9 @@ export const session = pgTable(
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     /** The secret value in the browser's session cookie (the cookie also carries a signature). */
     token: text('token').notNull().unique(),
-    /** IP address of the browser at sign-in. Recorded by better-auth; the app doesn't use it. */
+    /** Browser's IP address. Always empty: we clear it before saving (see the Decisions Log). */
     ipAddress: text('ip_address'),
-    /** Browser description (User-Agent header) at sign-in. Recorded by better-auth; unused. */
+    /** Browser description (User-Agent header). Always empty: we clear it before saving. */
     userAgent: text('user_agent'),
     /** The signed-in user. Deleting the user deletes their sessions. */
     userId: text('user_id')
