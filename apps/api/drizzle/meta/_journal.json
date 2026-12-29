@@ -8,6 +8,13 @@
       "when": 1795479040280,
       "tag": "0000_create_performers",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797309298620,
+      "tag": "0001_add_auth_tables",
+      "breakpoints": true
     }
   ]
 }
